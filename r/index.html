@@ -18,7 +18,7 @@
   var REGISTRO = 'https://script.google.com/macros/s/AKfycbyb_PFOkxUkKiFqyXoZgIxGeHMQcDKs0PndToK7bVtmtLw0UEheexskxxH1p4AZDIR4/exec';
   var q = new URLSearchParams(location.search), s = q.get('s') || '', k = (q.get('k') || '').toLowerCase();
   var ir = function () { location.replace(DESTINO); };
-  if (!/^[123]$/.test(s) || !/^[a-f0-9]{12}$/.test(k) || REGISTRO.indexOf('https://') !== 0) return ir();
+  if (!/^[1-6]$/.test(s) || !/^[a-f0-9]{12}$/.test(k) || REGISTRO.indexOf('https://') !== 0) return ir();
   var url = REGISTRO + '?e=clic&s=' + s + '&k=' + k + (q.get('p') === '1' ? '&p=1' : '');
   var listo = false, fin = function () { if (!listo) { listo = true; ir(); } };
   try { fetch(url, { mode: 'no-cors', keepalive: true }).then(fin, fin); } catch (e) { new Image().src = url; }
